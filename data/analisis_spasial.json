@@ -1,0 +1,628 @@
+{
+  "source": "Kumpulan SHP Progeo Desa Kemitir",
+  "calculation": {
+    "crs_for_area": "EPSG:32749",
+    "population_scope": "14 poligon RT dengan Jml_warga > 0",
+    "buffer_coverage": "Luas irisan gabungan seluruh poligon buffer pada radius terkait dengan luas poligon administrasi RT, dihitung per RT lalu dijumlahkan; area tanpa penduduk tidak masuk penyebut.",
+    "caution": "Cakupan buffer adalah kedekatan geometris berbasis jarak lurus, bukan jangkauan rute jalan, kapasitas sumber air, atau jaminan ketersediaan air."
+  },
+  "summary": {
+    "jumlah_penduduk": 1723,
+    "kebutuhan_air_l_hari": 75794.77,
+    "liter_per_orang_hari": 43.99,
+    "jumlah_rt_berpenduduk": 14,
+    "jumlah_area_tanpa_penduduk": 4,
+    "jumlah_titik_sumber_air": 29
+  },
+  "kelas_kebutuhan": [
+    {
+      "kelas": "Kelas 1",
+      "jumlah_rt": 6,
+      "jumlah_penduduk": 580,
+      "kebutuhan_air_l_hari": 25514.2
+    },
+    {
+      "kelas": "Kelas 2",
+      "jumlah_rt": 4,
+      "jumlah_penduduk": 502,
+      "kebutuhan_air_l_hari": 22082.98
+    },
+    {
+      "kelas": "Kelas 3",
+      "jumlah_rt": 4,
+      "jumlah_penduduk": 641,
+      "kebutuhan_air_l_hari": 28197.59
+    }
+  ],
+  "jenis_sumber_air": [
+    {
+      "jenis": "Tandon",
+      "jumlah": 19
+    },
+    {
+      "jenis": "Sumur",
+      "jumlah": 5
+    },
+    {
+      "jenis": "Mata Air",
+      "jumlah": 3
+    },
+    {
+      "jenis": "PAMSIMAS",
+      "jumlah": 1
+    },
+    {
+      "jenis": "Sungai",
+      "jumlah": 1
+    }
+  ],
+  "rt_kebutuhan_tertinggi": [
+    {
+      "wilayah_rt": "RT 004 RW 04",
+      "dusun": "NGOHO",
+      "jumlah_warga": 175,
+      "kebutuhan_air_l_hari": 7698.25,
+      "kelas_kebutuhan": "Kelas 3"
+    },
+    {
+      "wilayah_rt": "RT 002 RW 04",
+      "dusun": "NGOHO",
+      "jumlah_warga": 161,
+      "kebutuhan_air_l_hari": 7082.39,
+      "kelas_kebutuhan": "Kelas 3"
+    },
+    {
+      "wilayah_rt": "RT 002 RW 03",
+      "dusun": "NGOHO",
+      "jumlah_warga": 158,
+      "kebutuhan_air_l_hari": 6950.42,
+      "kelas_kebutuhan": "Kelas 3"
+    },
+    {
+      "wilayah_rt": "RT 003 RW 03",
+      "dusun": "NGOHO",
+      "jumlah_warga": 147,
+      "kebutuhan_air_l_hari": 6466.53,
+      "kelas_kebutuhan": "Kelas 3"
+    },
+    {
+      "wilayah_rt": "RT 001 RW 03",
+      "dusun": "NGOHO",
+      "jumlah_warga": 139,
+      "kebutuhan_air_l_hari": 6114.61,
+      "kelas_kebutuhan": "Kelas 2"
+    }
+  ],
+  "cakupan_buffer": [
+    {
+      "radius_m": 100,
+      "rt_tersentuh": 13,
+      "rt_cakupan_min_90_pct": 1,
+      "cakupan_luas_total_pct": 18.44,
+      "per_rt": [
+        {
+          "wilayah_rt": "RT 001 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 14.99,
+          "jumlah_warga": 117,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 24.47,
+          "jumlah_warga": 121,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 44.85,
+          "jumlah_warga": 139,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 20.87,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 40.19,
+          "jumlah_warga": 125,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 43.91,
+          "jumlah_warga": 108,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 35.54,
+          "jumlah_warga": 158,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 14.0,
+          "jumlah_warga": 161,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 52.05,
+          "jumlah_warga": 104,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 0.0,
+          "jumlah_warga": 82,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 36.37,
+          "jumlah_warga": 147,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 23.52,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 99.15,
+          "jumlah_warga": 84,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 5.88,
+          "jumlah_warga": 175,
+          "kelas_kebutuhan": "Kelas 3"
+        }
+      ]
+    },
+    {
+      "radius_m": 200,
+      "rt_tersentuh": 13,
+      "rt_cakupan_min_90_pct": 2,
+      "cakupan_luas_total_pct": 38.64,
+      "per_rt": [
+        {
+          "wilayah_rt": "RT 001 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 37.36,
+          "jumlah_warga": 117,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 61.04,
+          "jumlah_warga": 121,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 80.72,
+          "jumlah_warga": 139,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 42.85,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 74.62,
+          "jumlah_warga": 125,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 95.99,
+          "jumlah_warga": 108,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 77.67,
+          "jumlah_warga": 158,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 47.79,
+          "jumlah_warga": 161,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 85.74,
+          "jumlah_warga": 104,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 0.0,
+          "jumlah_warga": 82,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 78.24,
+          "jumlah_warga": 147,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 39.67,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 84,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 21.25,
+          "jumlah_warga": 175,
+          "kelas_kebutuhan": "Kelas 3"
+        }
+      ]
+    },
+    {
+      "radius_m": 400,
+      "rt_tersentuh": 14,
+      "rt_cakupan_min_90_pct": 8,
+      "cakupan_luas_total_pct": 65.24,
+      "per_rt": [
+        {
+          "wilayah_rt": "RT 001 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 79.11,
+          "jumlah_warga": 117,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 99.99,
+          "jumlah_warga": 121,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 139,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 82.81,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 99.03,
+          "jumlah_warga": 125,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 108,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 158,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 71.45,
+          "jumlah_warga": 161,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 104,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 7.33,
+          "jumlah_warga": 82,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 147,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 76.74,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 84,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 60.13,
+          "jumlah_warga": 175,
+          "kelas_kebutuhan": "Kelas 3"
+        }
+      ]
+    },
+    {
+      "radius_m": 600,
+      "rt_tersentuh": 14,
+      "rt_cakupan_min_90_pct": 13,
+      "cakupan_luas_total_pct": 84.91,
+      "per_rt": [
+        {
+          "wilayah_rt": "RT 001 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 99.93,
+          "jumlah_warga": 117,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 121,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 139,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 125,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 108,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 158,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 161,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 104,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 38.45,
+          "jumlah_warga": 82,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 147,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 84,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 97.15,
+          "jumlah_warga": 175,
+          "kelas_kebutuhan": "Kelas 3"
+        }
+      ]
+    },
+    {
+      "radius_m": 1000,
+      "rt_tersentuh": 14,
+      "rt_cakupan_min_90_pct": 13,
+      "cakupan_luas_total_pct": 93.66,
+      "per_rt": [
+        {
+          "wilayah_rt": "RT 001 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 117,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 121,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 139,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 001 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 125,
+          "kelas_kebutuhan": "Kelas 2"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 108,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 158,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 002 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 161,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 01",
+          "dusun": "KEMITIR",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 104,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 02",
+          "dusun": "KEMITIR",
+          "coverage_pct": 73.56,
+          "jumlah_warga": 82,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 147,
+          "kelas_kebutuhan": "Kelas 3"
+        },
+        {
+          "wilayah_rt": "RT 003 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 101,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 03",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 84,
+          "kelas_kebutuhan": "Kelas 1"
+        },
+        {
+          "wilayah_rt": "RT 004 RW 04",
+          "dusun": "NGOHO",
+          "coverage_pct": 100.0,
+          "jumlah_warga": 175,
+          "kelas_kebutuhan": "Kelas 3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "project": "AquaGIS — Kebutuhan Air Bersih Desa Kemitir",
+  "source_crs": "EPSG:32749",
+  "web_crs": "EPSG:4326",
+  "layers": {
+    "administrasi_rt.geojson": 18,
+    "titik_sumber_air.geojson": 29,
+    "buffer_100m.geojson": 29,
+    "buffer_200m.geojson": 29,
+    "buffer_400m.geojson": 29,
+    "buffer_600m.geojson": 29,
+    "buffer_1km.geojson": 29
+  },
+  "notes": [
+    "GeoJSON dibuat dari SHP asli dalam kumpulan shp progeo.zip.",
+    "Batas RW Desa Kemitir memiliki atribut nmsls berisi nama RT dan area nonpenduduk.",
+    "Empat area dengan Jml_warga 0 dipertahankan."
+  ]
+}

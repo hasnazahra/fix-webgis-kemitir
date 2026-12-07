@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3f">
+  <meta name="description" content="AquaGIS — WebGIS kebutuhan air bersih dan jangkauan sumber air Desa Kemitir.">
+  <title>AquaGIS — Desa Kemitir</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://server.arcgisonline.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-icon">💧</span>
+      <span><strong>AQUA<span>GIS</span></strong><small>DESA KEMITIR</small></span>
+    </a>
+    <nav>
+      <a href="#top" class="active">Ringkasan</a>
+      <a href="#peta">Peta interaktif</a>
+      <a href="#analisis">Analisis</a>
+      <a href="#data">Data</a>
+    </nav>
+    <div class="live"><i></i> WebGIS Proyek Geospasial</div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SISTEM INFORMASI GEOGRAFIS · AIR BERSIH</p>
+        <h1>Pemetaan Kebutuhan <em>Air Bersih</em></h1>
+        <p class="intro">Persebaran kebutuhan air rumah tangga dan jangkauan sumber air di Desa Kemitir, Kecamatan Sumowono, Kabupaten Semarang.</p>
+        <div class="tags"><span>Jawa Tengah</span><span>Desa Kemitir</span><span>Data spasial SHP</span></div>
+      </div>
+      <div class="hero-status" id="loadStatus"><span class="status-dot"></span><div><b>Menyiapkan data spasial…</b><small>Memuat 7 layer GeoJSON</small></div></div>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan data">
+      <article><small>TOTAL PENDUDUK</small><strong id="statPopulation">—</strong><span>Jiwa · 14 RT berpenduduk</span></article>
+      <article><small>KEBUTUHAN AIR HARIAN</small><strong id="statWater">—</strong><span>Liter per hari</span></article>
+      <article><small>WILAYAH ANALISIS</small><strong id="statRT">—</strong><span>RT berpenduduk · 4 area kosong tetap dipetakan</span></article>
+      <article><small>TITIK SUMBER AIR</small><strong id="statSources">—</strong><span>Inventaris sumber air</span></article>
+    </section>
+
+    <section id="peta" class="section">
+      <div class="section-head">
+        <div><p class="eyebrow">EKSPLORASI SPASIAL</p><h2>Peta interaktif Desa Kemitir</h2><p>Aktifkan layer, pilih mode klik, lalu pilih objek pada peta untuk melihat atributnya.</p></div>
+        <button id="resetMap" class="btn light">Reset tampilan</button>
+      </div>
+      <div id="errorBanner" class="error-banner" hidden></div>
+      <div class="map-layout">
+        <aside class="side-panel">
+          <div class="panel-heading"><div><small>PENGATURAN</small><h3>Kontrol peta</h3></div><span class="panel-icon">☷</span></div>
+          <label class="field-label" for="searchInput">Cari wilayah / sumber air</label>
+          <div class="search"><input id="searchInput" type="search" placeholder="Contoh: RT 001 RW 03 atau SA-1"><button id="searchBtn">Cari</button></div>
+          <p id="searchMessage" class="hint" aria-live="polite"></p>
+
+          <div class="separator"></div>
+          <div class="group-title"><b>Layer titik sumber air</b><small>1 layer</small></div>
+          <label class="layer-row"><input id="toggleSources" type="checkbox" checked><span class="swatch point-swatch"></span><span><b>Titik sumber air</b><small>29 titik inventaris</small></span></label>
+
+          <div class="separator"></div>
+          <div class="group-title"><b>Zona jangkauan sumber air</b><small>5 layer</small></div>
+          <p class="hint">Aktifkan satu atau beberapa radius buffer. Warna dibuat transparan agar citra satelit tetap terlihat.</p>
+          <label class="layer-row"><input type="checkbox" data-buffer="100"><span class="swatch b100"></span><span><b>Buffer 100 meter</b><small>Estimasi waktu: ±5 menit</small></span></label>
+          <label class="layer-row"><input type="checkbox" data-buffer="200"><span class="swatch b200"></span><span><b>Buffer 200 meter</b><small>Estimasi waktu: ±8 menit</small></span></label>
+          <label class="layer-row"><input type="checkbox" data-buffer="400"><span class="swatch b400"></span><span><b>Buffer 400 meter</b><small>Estimasi waktu: ±13 menit</small></span></label>
+          <label class="layer-row"><input type="checkbox" data-buffer="600"><span class="swatch b600"></span><span><b>Buffer 600 meter</b><small>Estimasi waktu: ±19 menit</small></span></label>
+          <label class="layer-row"><input type="checkbox" data-buffer="1000"><span class="swatch b1000"></span><span><b>Buffer 1 kilometer</b><small>Atribut waktu: 5–30 menit</small></span></label>
+
+          <div class="separator"></div>
+          <div class="group-title"><b>Layer administrasi</b><small>1 layer</small></div>
+          <label class="layer-row"><input id="toggleAdmin" type="checkbox" checked><span class="swatch admin-swatch"></span><span><b>Batas RT & area</b><small>18 poligon · 14 RT berpenduduk</small></span></label>
+
+          <div class="separator"></div>
+          <div class="group-title"><b>Mode identifikasi objek</b></div>
+          <p class="hint">Pilih jenis poligon yang ingin diperiksa ketika diklik pada peta.</p>
+          <div class="mode-switch">
+            <label><input type="radio" name="clickMode" value="admin" checked><span>Administrasi RT</span></label>
+            <label><input type="radio" name="clickMode" value="buffer"><span>Buffer</span></label>
+          </div>
+          <label class="field-label" for="bufferRadius">Radius buffer untuk identifikasi</label>
+          <select id="bufferRadius"><option value="100">100 meter</option><option value="200">200 meter</option><option value="400">400 meter</option><option value="600">600 meter</option><option value="1000">1 kilometer</option></select>
+
+          <div class="separator"></div>
+          <div class="legend">
+            <b>Legenda titik sumber air</b>
+            <div><i class="dot" style="background:#2474a8"></i>Tandon</div>
+            <div><i class="dot" style="background:#2d8b57"></i>Sumur</div>
+            <div><i class="dot" style="background:#00a6a6"></i>Mata air</div>
+            <div><i class="dot" style="background:#6c63b5"></i>Sungai</div>
+            <div><i class="dot" style="background:#d97706"></i>PAMSIMAS</div>
+            <b class="legend-sub">Kelas kebutuhan air</b>
+            <div><i class="dot" style="background:#65bd91"></i>Rendah · Kelas 1</div>
+            <div><i class="dot" style="background:#f0ca69"></i>Sedang · Kelas 2</div>
+            <div><i class="dot" style="background:#e98980"></i>Tinggi · Kelas 3</div>
+            <div><i class="outline-dot"></i>Area tanpa penduduk</div>
+          </div>
+        </aside>
+
+        <section class="map-card">
+          <div class="map-title"><div><b>Distribusi spasial</b><small id="mapStatus">Menunggu data…</small></div><span>N ↑</span></div>
+          <div id="map"></div>
+          <div class="map-foot"><span>Leaflet · Basemap citra satelit Esri</span><span>EPSG:4326 · WGS 84</span></div>
+        </section>
+
+        <aside class="detail-panel">
+          <div class="panel-heading"><div><small>INFORMASI OBJEK</small><h3>Detail lokasi</h3></div><span class="panel-icon">⌖</span></div>
+          <div id="detailContent" class="empty-detail"><div class="empty-icon">⌖</div><b>Belum ada objek dipilih</b><p>Klik titik sumber air atau pilih mode identifikasi poligon untuk melihat seluruh atribut.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="analisis" class="section analysis-section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ANALISIS SPASIAL</p>
+          <h2>Analisis kebutuhan dan jangkauan sumber air</h2>
+          <p>Ringkasan dihitung dari atribut administrasi RT, inventaris titik sumber air, dan irisan spasial layer buffer.</p>
+        </div>
+      </div>
+
+      <div id="analysisKpis" class="analysis-kpis">
+        <article class="analysis-kpi"><small>JUMLAH PENDUDUK</small><strong>—</strong><span>14 RT berpenduduk</span></article>
+        <article class="analysis-kpi"><small>KEBUTUHAN AIR HARIAN</small><strong>—</strong><span>Liter per hari</span></article>
+        <article class="analysis-kpi"><small>RT KELAS KEBUTUHAN TINGGI</small><strong>—</strong><span>Kelas 3</span></article>
+        <article class="analysis-kpi"><small>TITIK SUMBER AIR</small><strong>—</strong><span>Seluruh jenis sumber air</span></article>
+      </div>
+
+      <div class="analysis-grid">
+        <article class="analysis-card chart-card">
+          <div class="chart-heading"><div><p class="eyebrow">KEBUTUHAN AIR</p><h3>Distribusi kelas kebutuhan</h3></div><span class="chart-icon">▥</span></div>
+          <p class="chart-description">Jumlah RT, penduduk, dan kebutuhan air pada setiap kelas.</p>
+          <div id="classChart" class="bar-chart"><p class="chart-loading">Memuat analisis…</p></div>
+        </article>
+        <article class="analysis-card chart-card">
+          <div class="chart-heading"><div><p class="eyebrow">INVENTARIS</p><h3>Komposisi sumber air</h3></div><span class="chart-icon">◉</span></div>
+          <p class="chart-description">Jumlah titik berdasarkan jenis sumber air yang tercatat.</p>
+          <div id="sourceChart" class="bar-chart"><p class="chart-loading">Memuat analisis…</p></div>
+        </article>
+        <article class="analysis-card chart-card">
+          <div class="chart-heading"><div><p class="eyebrow">WILAYAH PRIORITAS</p><h3>RT dengan kebutuhan tertinggi</h3></div><span class="chart-icon">↗</span></div>
+          <p class="chart-description">Lima RT dengan kebutuhan air harian terbesar berdasarkan atribut SHP.</p>
+          <div id="topDemandChart" class="bar-chart"><p class="chart-loading">Memuat analisis…</p></div>
+        </article>
+      </div>
+
+      <article class="coverage-card">
+        <div class="coverage-heading">
+          <div>
+            <p class="eyebrow">ANALISIS JANGKAUAN</p>
+            <h3>Cakupan buffer terhadap wilayah RT</h3>
+            <p>Persentase luas wilayah RT berpenduduk yang beririsan dengan gabungan poligon buffer pada setiap radius.</p>
+          </div>
+          <span class="coverage-icon">⌖</span>
+        </div>
+        <div class="table-wrap coverage-table-wrap">
+          <table class="coverage-table">
+            <thead><tr><th>Radius buffer</th><th>RT tersentuh buffer</th><th>RT dengan cakupan ≥90%</th><th>Cakupan luas total RT</th></tr></thead>
+            <tbody id="coverageSummaryBody"><tr><td colspan="4" class="table-loading">Memuat analisis cakupan…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="coverage-detail-head">
+          <div><b>Rincian cakupan per RT</b><small>Persentase luas poligon RT yang berada di dalam gabungan buffer</small></div>
+          <select id="coverageRadius" aria-label="Pilih radius buffer untuk rincian cakupan">
+            <option value="100">Buffer 100 meter</option>
+            <option value="200">Buffer 200 meter</option>
+            <option value="400" selected>Buffer 400 meter</option>
+            <option value="600">Buffer 600 meter</option>
+            <option value="1000">Buffer 1 kilometer</option>
+          </select>
+        </div>
+        <div id="coverageRTList" class="coverage-rt-list"><p class="chart-loading">Memuat rincian per RT…</p></div>
+        <p class="method-note"><b>Catatan metode:</b> Cakupan dihitung menggunakan luas irisan antara poligon administrasi RT dan gabungan poligon buffer dalam CRS metrik EPSG:32749. Analisis ini menunjukkan kedekatan geometris berdasarkan jarak lurus, bukan rute jalan, kapasitas sumber air, atau jaminan ketersediaan air. Empat area tanpa penduduk tidak dimasukkan ke perhitungan cakupan penduduk.</p>
+      </article>
+
+      <div class="analysis-notes">
+        <div class="analysis-card"><p class="eyebrow">DASAR DATA</p><h3>Kebutuhan air rumah tangga</h3><p>Nilai kebutuhan air per kapita dan kebutuhan harian setiap RT mengikuti atribut yang tersedia pada data SHP, termasuk nilai 43,99 liter/orang/hari.</p></div>
+        <div class="analysis-card"><p class="eyebrow">METODE</p><h3>Jangkauan sumber air</h3><p>Buffer menunjukkan jarak geometris dari titik sumber air. Atribut waktu tempuh ditampilkan sesuai data pada masing-masing layer buffer.</p></div>
+        <div class="analysis-card"><p class="eyebrow">CATATAN DATA</p><h3>Area tanpa penduduk</h3><p>Empat poligon dengan jumlah warga nol tetap dipertahankan pada peta dan ditampilkan transparan dengan garis batas.</p></div>
+      </div>
+    </section>
+
+    <section id="data" class="section data-section">
+      <div class="section-head">
+        <div><p class="eyebrow">DATA TABULAR</p><h2>Rincian kebutuhan per RT</h2><p>Pilih baris untuk menyorot wilayah dan membuka detail administrasi pada peta.</p></div>
+        <div class="table-actions"><input id="tableSearch" type="search" placeholder="Cari RT / dusun…"><button id="downloadCsv" class="btn">Unduh CSV</button></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Wilayah RT</th><th>Dusun</th><th>Jumlah warga</th><th>Liter/orang/hari</th><th>Kebutuhan air/hari</th><th>Kelas kebutuhan</th></tr></thead><tbody id="tableBody"><tr><td colspan="6" class="table-loading">Memuat data atribut…</td></tr></tbody></table></div>
+      <p class="table-note" id="tableNote">Data tabel hanya merangkum wilayah RT berpenduduk. Area tanpa penduduk tetap tersedia pada layer administrasi peta.</p>
+    </section>
+    <footer><b>AquaGIS · Desa Kemitir</b><span>WebGIS kebutuhan air bersih · Data spasial hasil pengolahan SHP</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
